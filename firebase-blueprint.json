@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Cloud sync metadata for an authenticated engineering student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name (1..80 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "EngineeringProject": {
+      "title": "EngineeringProject",
+      "description": "Saved student vehicle part design concept and repair notes synced to the cloud.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Project or part concept title (1..120 chars)." },
+        "vehicle": { "type": "string", "enum": ["Motorcycle", "Car", "Aeroplane", "Electric vehicle", "Other vehicle"], "description": "Selected vehicle category." },
+        "part": { "type": "string", "description": "Selected system or component name (1..80 chars)." },
+        "material": { "type": "string", "description": "Proposed material (0..120 chars)." },
+        "dimensions": { "type": "string", "description": "Key dimensions with units (0..120 chars)." },
+        "notes": { "type": "string", "description": "Design requirements, repair checklist notes, and review comments (0..4000 chars)." },
+        "checklistCompleted": { "type": "integer", "description": "Number of repair practice tasks completed when saved (0..7)." },
+        "manufacturingProcess": { "type": "string", "description": "Primary manufacturing process (1..80 chars)." },
+        "toleranceGrade": { "type": "string", "description": "Target ISO tolerance grade (1..40 chars)." },
+        "surfaceFinish": { "type": "string", "description": "Surface finish treatment (1..60 chars)." },
+        "partProfile": { "type": "string", "description": "Parametric part profile shape (1..40 chars)." },
+        "batchQuantity": { "type": "integer", "description": "Target production batch size (1..100000)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "vehicle", "part", "material", "dimensions", "notes", "checklistCompleted", "manufacturingProcess", "toleranceGrade", "surfaceFinish", "partProfile", "batchQuantity", "createdAt", "updatedAt"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Tracks completion of an engineering learning module.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "completed": { "type": "boolean", "description": "Whether the student marked this lesson complete." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "completed", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile metadata scoped by Firebase Auth UID."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/EngineeringProject" },
+      "description": "Cloud-synced student engineering design and repair projects."
+    },
+    "/users/{userId}/lesson_progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Completion state for learning path modules."
+    }
+  }
+}

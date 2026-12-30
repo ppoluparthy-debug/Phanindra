@@ -1,0 +1,6 @@
+{
+  "name": "Motion Graphics",
+  "description": "Vehicle Engineering Learning Studio for exploring vehicle systems, guided repair workflows, part design concepts, learning modules, and cloud-synced student projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
